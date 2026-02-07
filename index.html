@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine, Mishu? 💖</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 8s linear infinite;
+      opacity: 0.6;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); }
+      100% { transform: translateY(-120vh) rotate(45deg); }
+    }
+
+    /* Main Card */
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      position: relative;
+      z-index: 2;
+      border: 4px solid #ffb6d5;
+    }
+
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff6fa5;
+      color: white;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4f8b;
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    button {
+      border: none;
+      border-radius: 30px;
+      padding: 12px 26px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4f8b, #ff85b3);
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 6px 15px rgba(255, 79, 139, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #f1f1f1;
+      color: #555;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    #noBtn:hover {
+      background: #e6e6e6;
+    }
+
+    .success {
+      display: none;
+      margin-top: 25px;
+      font-size: 20px;
+      color: #ff4f8b;
+      font-family: 'Pacifico', cursive;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts -->
+  <div id="hearts"></div>
+
+  <!-- Main Card -->
+  <div class="card">
+    <div class="ribbon">💝 For My Love 💝</div>
+
+    <h1>Will You Be My Valentine, Mishu? 💘</h1>
+    <p>You make my world brighter every single day…</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 😢</button>
+    </div>
+
+    <div class="success" id="successMsg">
+      Yayyy! You made me the happiest person alive! 💞✨
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const successMsg = document.getElementById("successMsg");
+      const heartsContainer = document.getElementById("hearts");
+
+      if (!yesBtn || !noBtn) {
+        console.error("Buttons not found in DOM");
+        return;
+      }
+
+      let noClickCount = 0;
+      let yesScale = 1;
+
+      const noTexts = [
+        "No 😢",
+        "Are you sure? 🤔",
+        "Really?? 😳",
+        "Please be sure… 🥺",
+        "Think again 💗"
+      ];
+
+      // NO button logic
+      noBtn.addEventListener("click", () => {
+        noClickCount++;
+
+        // Change No button text
+        if (noClickCount < noTexts.length) {
+          noBtn.textContent = noTexts[noClickCount];
+        } else {
+          noBtn.textContent = "Please say yes 😭💞";
+        }
+
+        // Increase Yes button size
+        yesScale += 0.25;
+        yesBtn.style.transform = `scale(${yesScale})`;
+        yesBtn.style.zIndex = 5;
+      });
+
+      // YES button logic
+      yesBtn.addEventListener("click", () => {
+        // Hide buttons
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+
+        // Show success message
+        successMsg.style.display = "block";
+
+        // Confetti
+        confetti({
+          particleCount: 150,
+          spread: 90,
+          origin: { y: 0.6 }
+        });
+
+        setTimeout(() => {
+          confetti({
+            particleCount: 200,
+            spread: 120,
+            origin: { y: 0.4 }
+          });
+        }, 400);
+      });
+
+      /* Generate Floating Hearts */
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 6 + Math.random() * 6 + "s";
+        heart.style.opacity = Math.random() * 0.5 + 0.3;
+        heart.style.transform = `scale(${Math.random() + 0.5}) rotate(45deg)`;
+
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 12000);
+      }
+
+      setInterval(createHeart, 600);
+    });
+  </script>
+
+</body>
+</html>
